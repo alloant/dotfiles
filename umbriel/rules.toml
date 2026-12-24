@@ -27,10 +27,16 @@ match.app_id = "^dev.noctalia.UmbrielSharePicker$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 
+#[[window_rule]]
+#match = {}
+#default_floating_size = { width = 0.6, height = 0.7 }
+#default_position = { x = 0, y = 0, anchor = "center" }
+
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
+default_pinned = true
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
 [[window_rule]]
@@ -46,6 +52,12 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+#[[window_rule]]
+#match.app_id = "^zoom$"
+#match.title = "annotate_toolbar"
+#default_floating = true
+#attach_to_parent = false
+
 [[window_rule]]
 match.app_id = "^Tor Browser$"
 default_maximize = true
@@ -55,6 +67,38 @@ default_scratchpad = "tor"
 match.title = ".*Prome — LibreWolf$"
 default_workspace = 2
 default_focused = false
+
+# 1. Annotation pen icon when hovering over a shared screen
+[[window_rule]]
+match.app_id = "^zoom"
+match.title = "annotate_toolbar"
+default_floating = true
+default_focused = false
+default_position = { x = 24, y = 24, anchor = "bottom_left" }
+
+# 2. Floating screen-share control bar (when you share your screen)
+[[window_rule]]
+match.app_id = "^zoom"
+match.title = "as_toolbar"
+default_floating = true
+default_focused = false
+default_position = { x = 0, y = 16, anchor = "top" }
+
+# 3. Minimized floating speaker video window
+[[window_rule]]
+match.app_id = "^zoom"
+match.title = "zoom_linux_float_video_window"
+default_floating = true
+default_focused = false
+default_position = { x = 24, y = 24, anchor = "top_right" }
+
+# 4. Catch-all for Zoom notifications and unnamed floating popups
+# (Excludes main windows like "Zoom Workplace", "Zoom Meeting", and "Settings")
+[[window_rule]]
+match.app_id = "^zoom"
+match.is_floating = true
+default_focused = false
+default_position = { x = 24, y = 24, anchor = "bottom_right" }
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
